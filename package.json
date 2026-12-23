@@ -1,0 +1,26 @@
+{
+  "name": "stylized-maps",
+  "version": "1.0.0",
+  "description": "Free, open source map styles that look made by hand, with moving water, live weather, the real moon and birds. For MapLibre GL.",
+  "keywords": ["map", "maps", "map styles", "stylized maps", "map skins", "maplibre", "maplibre-gl", "openstreetmap", "openfreemap", "cartography", "webgl"],
+  "homepage": "https://nirajkasar.github.io/stylized-maps/",
+  "repository": { "type": "git", "url": "git+https://github.com/nirajkasar/stylized-maps.git" },
+  "author": "Vaypoint (https://vaypoint.com)",
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "exports": {
+    ".": "./effects/living-map.js",
+    "./effects/*": "./effects/*",
+    "./styles/*": "./styles/*",
+    "./looks.json": "./looks.json"
+  },
+  "files": ["effects", "styles", "sprites", "world", "data", "art", "looks.json", "LICENSE", "LICENSE-ART.md", "CREDITS.md"],
+  "scripts": {
+    "start": "node source/tools/serve.mjs",
+    "paint": "cd source/paint && python looks.py ../../painted",
+    "build": "node source/build.mjs painted",
+    "test": "node --test test/sky.test.mjs test/styles.test.mjs"
+  },
+  "peerDependencies": { "maplibre-gl": ">=5" },
+  "devDependencies": { "sharp": "^0.34.0" }
+}

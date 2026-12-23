@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>All looks on one wall</title><link rel="stylesheet" href="/ml/maplibre-gl.css"><script src="/ml/maplibre-gl.js"></script>
+<style>body{margin:0;background:#faebd7;display:flex;flex-wrap:wrap;gap:14px;padding:14px;font:600 19px Inter,system-ui;color:#20004c}.m{height:var(--h);border-radius:3px}figure{margin:0}figcaption{padding:7px 2px 2px}</style>
+<body><script>
+const q = new URLSearchParams(location.search), w = q.get('w') || 400, h = q.get('h') || 400, wall = JSON.parse(q.get('wall')); document.body.style.setProperty('--h', h + 'px');
+window.left = wall.length; window.wrong = [];
+for (const [look, name, lng, lat, zoom, pitch = 0, bearing = 0] of wall) {
+  const f = document.createElement('figure'), box = document.createElement('div'), c = document.createElement('figcaption'); f.style.width = w + 'px'; box.className = 'm'; c.textContent = name; f.append(box, c); document.body.append(f);
+  const map = new maplibregl.Map({ container: box, style: `/styles/${look}.json`, center: [lng, lat], zoom, pitch, bearing, attributionControl: false, fadeDuration: 0, interactive: false, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true } });
+  map.on('error', (e) => window.wrong.push(look + ': ' + (e.error?.message || e))); map.once('idle', () => { window.left--; });
+}
+</script>

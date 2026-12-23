@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Looks, side by side</title><link rel="stylesheet" href="/ml/maplibre-gl.css"><script src="/ml/maplibre-gl.js"></script>
+<style>body{margin:0;background:#fff;display:flex;flex-wrap:wrap;gap:6px;padding:6px}.m{position:relative}</style>
+<body><script>
+// sheet.html?looks=linocut,riso&at=72.86,19.04,10.6;2.17,41.385,14&size=420x420
+const q = new URLSearchParams(location.search), [w, h] = (q.get('size') || '420x420').split('x'), at = (q.get('at') || '72.86,19.04,10.4;2.172,41.385,14.2;12,42,4.2').split(';');
+window.left = 0; window.wrong = [];
+for (const look of q.get('looks').split(',')) for (const a of at) {
+  const [lng, lat, zoom, pitch = 0, bearing = 0] = a.split(',').map(Number), box = document.createElement('div'); box.className = 'm'; box.style.cssText = `width:${w}px;height:${h}px`; document.body.append(box); window.left++;
+  const map = new maplibregl.Map({ container: box, style: `/styles/${look}.json`, center: [lng, lat], zoom, pitch, bearing, attributionControl: false, fadeDuration: 0, interactive: false, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true } });
+  map.on('error', (e) => window.wrong.push(look + ': ' + (e.error?.message || e))); map.once('idle', () => { window.left--; });
+}
+</script>

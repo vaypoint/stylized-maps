@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Living maps, side by side</title><link rel="stylesheet" href="/ml/maplibre-gl.css"><script src="/ml/maplibre-gl.js"></script>
+<style>body{margin:0;background:#faebd7;display:flex;flex-wrap:wrap;gap:8px;padding:8px}</style>
+<body><script type="module">
+import { bringToLife } from '/effects/living-map.js';
+import { bloom } from '/effects/mandala.js';
+const q = new URLSearchParams(location.search), w = q.get('w') || 420, h = q.get('h') || 420, wall = JSON.parse(q.get('wall')); window.left = wall.length; window.wrong = []; window.lives = []; window.maps = [];
+const warn = console.warn; console.warn = (...a) => { window.wrong.push(a.map(String).join(' ').slice(0, 900)); warn(...a); };
+for (const [look, at, wishes, globe] of wall) {
+  const box = document.createElement('div'); box.style.cssText = `width:${w}px;height:${h}px`; document.body.append(box); const [lng, lat, zoom, pitch = 0, bearing = 0] = at;
+  const map = new maplibregl.Map({ container: box, style: look.startsWith('http') ? look : `/styles/${look}.json`, center: [lng, lat], zoom, pitch, bearing, attributionControl: false, fadeDuration: 0, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true } });
+  window.maps.push(map); map.on('error', (e) => window.wrong.push(look + ': ' + (e.error?.message || e))); if (globe) map.on('style.load', () => map.setProjection({ type: 'globe' }));
+  map.once('load', () => { if (wishes.bloom) bloom(map, { at: [lng, lat], ...wishes.bloom }); const life = bringToLife(map, wishes); window.lives.push(life); setTimeout(() => { window.left--; }, 4500); });
+}
+</script>
