@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 
-const PUBLIC = 'https://cdn.jsdelivr.net/gh/nirajkasar/stylized-maps@1';
+const PUBLIC = 'https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1';
 const KINDS = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',

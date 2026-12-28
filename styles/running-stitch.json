@@ -13,7 +13,7 @@
  ],
  "zoom": 10.6,
  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
- "sprite": "https://cdn.jsdelivr.net/gh/nirajkasar/stylized-maps@1/sprites/running-stitch",
+ "sprite": "https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/sprites/running-stitch",
  "sources": {
   "world": {
    "type": "vector",
@@ -2672,7 +2672,7 @@
   },
   "borders": {
    "type": "geojson",
-   "data": "https://cdn.jsdelivr.net/gh/nirajkasar/stylized-maps@1/data/borders.json",
+   "data": "https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/data/borders.json",
    "tolerance": 0.2
   }
  },

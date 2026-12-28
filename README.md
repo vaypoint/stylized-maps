@@ -3,7 +3,7 @@
 **Free, open source map styles that look made by hand.** Real streets, real coastlines, for any place on earth. They can
 rain when it rains there, and show tonight's moon. No key, no account, no server.
 
-[**Try them on your own city**](https://nirajkasar.github.io/stylized-maps/) · made at [Vaypoint](https://vaypoint.com)
+[**Try them on your own city**](https://vaypoint-maps.github.io/stylized-maps/) · made at [Vaypoint](https://vaypoint.com)
 
 ![Twelve stylized maps: mandala ink, watercolour, woodblock, linocut and others](previews/wall.jpg)
 
@@ -12,7 +12,7 @@ rain when it rains there, and show tonight's moon. No key, no account, no server
 Every style is one address:
 
 ```
-https://cdn.jsdelivr.net/gh/nirajkasar/stylized-maps@1/styles/woodblock.json
+https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/styles/woodblock.json
 ```
 
 Give it to [MapLibre GL](https://maplibre.org/maplibre-gl-js/docs/), the free map library:
@@ -24,7 +24,7 @@ Give it to [MapLibre GL](https://maplibre.org/maplibre-gl-js/docs/), the free ma
 <script>
   const map = new maplibregl.Map({
     container: 'map',
-    style: 'https://cdn.jsdelivr.net/gh/nirajkasar/stylized-maps@1/styles/woodblock.json',
+    style: 'https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/styles/woodblock.json',
     center: [139.8, 35.55],
     zoom: 10,
   });
@@ -32,12 +32,12 @@ Give it to [MapLibre GL](https://maplibre.org/maplibre-gl-js/docs/), the free ma
 ```
 
 It works the same in React (`react-map-gl/maplibre`) and in Leaflet (with `maplibre-gl-leaflet`). The
-[gallery](https://nirajkasar.github.io/stylized-maps/) writes the code for you.
+[gallery](https://vaypoint-maps.github.io/stylized-maps/) writes the code for you.
 
 ## Bring it to life
 
 ```js
-import { bringToLife } from 'https://cdn.jsdelivr.net/gh/nirajkasar/stylized-maps@1/effects/living-map.js';
+import { bringToLife } from 'https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/effects/living-map.js';
 
 map.once('load', () => {
   const life = bringToLife(map, { water: true, day: true, moon: true, weather: 'met.no', birds: true, light: 'sky' });
@@ -64,7 +64,7 @@ map.once('load', () => {
 A mandala that opens around a place, on the water and under the land:
 
 ```js
-import { bloom } from 'https://cdn.jsdelivr.net/gh/nirajkasar/stylized-maps@1/effects/mandala.js';
+import { bloom } from 'https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/effects/mandala.js';
 
 bloom(map, { at: [72.83, 18.94], km: 9, drawing: 1, colours: ['#8A2238', '#C2903F', '#FFF3D8', '#141A3C'] });
 ```
