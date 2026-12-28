@@ -40,6 +40,12 @@ for (const [id, style] of styles) {
   });
 }
 
+test('Mandala Ink names the artist, and says on what terms', () => {
+  const style = read('styles/mandala-ink.json');
+  assert.match(JSON.stringify(style.sources), /Mandalas by Pooja J\. Takudage/);
+  assert.match(style.metadata.license, /credit to the artist/);
+});
+
 test("India's outline holds the whole of Jammu and Kashmir, Ladakh and Arunachal Pradesh", () => {
   const lines = read('data/borders.json').features.filter((f) => f.properties.kind === 'near').flatMap((f) => f.geometry.coordinates.flat());
   assert.ok(Math.max(...lines.map(([, lat]) => lat)) > 36.9, 'the north ends too early');

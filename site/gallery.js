@@ -298,7 +298,7 @@ $('save').addEventListener('click', async () => {
   if (!map) return;
   $('save-note').textContent = 'Drawing it larger…';
   try {
-    await savePicture(map, `stylized-map-${look.id}`, chosen().weather ? 'Weather: MET Norway' : '');
+    await savePicture(map, `stylized-map-${look.id}`, [look.id === 'mandala-ink' || chosen().bloom ? 'Mandalas by Pooja J. Takudage' : '', chosen().weather ? 'Weather: MET Norway' : '']);
     $('save-note').textContent = 'Saved. Please keep the line of credits when you share it.';
   } catch {
     $('save-note').textContent = 'That did not work this time. Please try once more.';

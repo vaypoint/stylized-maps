@@ -198,7 +198,7 @@ export const style = (look, base) => ({
     'vaypoint:id': look.id,
     'vaypoint:about': look.says,
     'vaypoint:finish': look.finish ?? 'none',
-    license: 'CC BY 4.0',
+    license: look.licence ?? 'CC BY 4.0',
   },
   center: [72.86, 19.04], zoom: 10.6,
   glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sprite: `${base}/sprites/${look.id}`,

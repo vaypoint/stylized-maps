@@ -139,6 +139,7 @@ export const LOOKS = [
   {
     id: 'mandala-ink', name: 'Mandala Ink', says: 'Drawn with a pen, one petal at a time, by Pooja J. Takudage, on midnight water',
     by: ['https://www.instagram.com/mandalas_by_poojatakudage', 'Mandalas by Pooja J. Takudage'],
+    licence: 'Free in maps, with credit to the artist: see LICENSE-ART.md',
     border: { color: '#8A2238' },
     layers: [
       towns({ color: '#E3B98A', opacity: zoom(9, 0.34, 14, 0.2) }), ...greens('green', { wood: 1, grass: 0.75, farm: 0.3, park: 1 }), rivers({ color: '#2B3A78' }),

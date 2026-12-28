@@ -100,6 +100,14 @@ void main() {
   vec4 c = texture(flower, at * 0.5 + 0.5);
   paint = mix(c, vec4(ink.rgb * c.a, c.a), ink.a) * strength; // a pen drawing takes the ink it is given
 }`;
+// Whoever sees one of the drawings also reads who drew it: this puts the name into the credits of any map.
+const ARTIST = '<a href="https://www.instagram.com/mandalas_by_poojatakudage" target="_blank" rel="noopener">Mandalas by Pooja J. Takudage</a>';
+function thank(map, id) {
+  if (map.getSource(id)) return;
+  map.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, attribution: ARTIST });
+  map.addLayer({ id, type: 'circle', source: id });
+}
+
 const mercator = ([lng, lat]) => [lng / 360 + 0.5, 0.5 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / TAU];
 
 /**
@@ -107,7 +115,8 @@ const mercator = ([lng, lat]) => [lng / 360 + 0.5, 0.5 - Math.log(Math.tan(Math.
  * stays easy to read. `water` and `land` say how strong it is on each, from 0 to 1.
  *
  * `drawing`: 1 to 5 for a mandala drawn by hand by Pooja J. Takudage, or the address of a picture of your own (ink on
- * nothing). It is put down in `colours[2]` on the water and in `colours[3]` on the land. Without it, one is worked out here.
+ * nothing). A drawing by Pooja puts the artist's name into the credits of the map: please leave it there.
+ * It is put down in `colours[2]` on the water and in `colours[3]` on the land. Without it, one is worked out here.
  */
 export function bloom(map, { at, km = 8, colours = COLOURS, seed, drawing, water = drawing ? 0.58 : 0.55, land = drawing ? 0.15 : 0.1, turns = true, id = 'mandala' } = {}) {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -197,6 +206,8 @@ export function bloom(map, { at, km = 8, colours = COLOURS, seed, drawing, water
     },
   };
   map.addLayer(layer, above);
+  const credit = `${id}-artist`;
+  if (typeof drawing === 'number') thank(map, credit);
 
   const tick = (now) => {
     if (ended) return;
@@ -213,6 +224,8 @@ export function bloom(map, { at, km = 8, colours = COLOURS, seed, drawing, water
     stop: () => {
       ended = true;
       if (map.getLayer(id)) map.removeLayer(id);
+      if (map.getLayer(credit)) map.removeLayer(credit);
+      if (map.getSource(credit)) map.removeSource(credit);
       unmark();
     },
   };

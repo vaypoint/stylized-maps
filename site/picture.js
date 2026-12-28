@@ -16,7 +16,7 @@ const drawn = (map) =>
     map.triggerRepaint();
   });
 
-export async function savePicture(map, name, extra = '') {
+export async function savePicture(map, name, extra = []) {
   const before = map.getPixelRatio();
   const box = map.getContainer();
   const sharp = Math.min(3, 4096 / Math.max(box.clientWidth, box.clientHeight));
@@ -41,7 +41,7 @@ export async function savePicture(map, name, extra = '') {
   pen.drawImage(picture, 0, 0);
   pen.fillStyle = '#20004c';
   pen.textBaseline = 'middle';
-  const words = extra ? `${CREDIT}  ·  ${extra}` : CREDIT;
+  const words = [CREDIT, ...extra.filter(Boolean)].join('  ·  ');
   let size = edge * 0.44;
   pen.font = `500 ${size}px Inter, sans-serif`;
   const room = out.width - edge;

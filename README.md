@@ -96,10 +96,12 @@ we leave it out. If you would like no borders at all, remove the layers `borders
 ## Good to know
 
 - **Free, for business too.** The code is [MIT](LICENSE). The styles and their artwork are
-  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The hand-drawn mandalas belong to their artist, see
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The mandalas are drawn by hand by
+  [Pooja J. Takudage](https://www.instagram.com/mandalas_by_poojatakudage): yours to use in maps, always with that name. See
   [LICENSE-ART.md](LICENSE-ART.md).
 - **Please keep the credits.** They are inside every style and show by themselves. In print, write them on it:
-  *Map style by Vaypoint · © OpenStreetMap contributors · © OpenMapTiles · OpenFreeMap*.
+  *Map style by Vaypoint · © OpenStreetMap contributors · © OpenMapTiles · OpenFreeMap*, and with a hand-drawn mandala
+  also *Mandalas by Pooja J. Takudage*.
 - **The map tiles come from [OpenFreeMap](https://openfreemap.org)**, which lives on donations. If your site grows on it,
   think of them.
 - **Busy site?** MET Norway asks you to put a small cache in between when all your visitors together ask more than 20 times

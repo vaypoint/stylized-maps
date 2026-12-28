@@ -9,7 +9,7 @@
 | The painted worlds follow | pictures of the earth by NASA | public domain |
 | The weather | [MET Norway](https://www.met.no/en) | CC BY 4.0, credit needed |
 | Place search in the gallery | [Nominatim](https://nominatim.org/) | OpenStreetMap data |
-| The mandalas drawn by hand | [Pooja J. Takudage](https://www.instagram.com/mandalas_by_poojatakudage) | see [LICENSE-ART.md](LICENSE-ART.md) |
+| The mandalas drawn by hand | [Pooja J. Takudage](https://www.instagram.com/mandalas_by_poojatakudage) | free in your maps with the name, see [LICENSE-ART.md](LICENSE-ART.md) |
 | What draws the map | [MapLibre GL JS](https://maplibre.org/) | BSD 3-Clause |
 
 The map credits are inside every style and show up on the map by themselves. In a picture, a film or in print, please
