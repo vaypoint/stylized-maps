@@ -13,7 +13,7 @@
  ],
  "zoom": 10.6,
  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
- "sprite": "https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/sprites/travel-journal",
+ "sprite": "https://cdn.jsdelivr.net/gh/vaypoint/stylized-maps@1/sprites/travel-journal",
  "sources": {
   "world": {
    "type": "vector",
@@ -2672,12 +2672,12 @@
   },
   "borders": {
    "type": "geojson",
-   "data": "https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/data/borders.json",
+   "data": "https://cdn.jsdelivr.net/gh/vaypoint/stylized-maps@1/data/borders.json",
    "tolerance": 0.2
   },
   "painting": {
    "type": "image",
-   "url": "https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1/world/travel-journal.webp",
+   "url": "https://cdn.jsdelivr.net/gh/vaypoint/stylized-maps@1/world/travel-journal.webp",
    "coordinates": [
     [
      -180,

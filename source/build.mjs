@@ -9,7 +9,7 @@ import { SHELF } from './shelf.mjs';
 
 const sharp = createRequire(process.env.SHARP_FROM || import.meta.url)('sharp');
 const [sheets, ...only] = process.argv.slice(2);
-const base = process.env.BASE || 'https://cdn.jsdelivr.net/gh/vaypoint-maps/stylized-maps@1';
+const base = process.env.BASE || 'https://cdn.jsdelivr.net/gh/vaypoint/stylized-maps@1';
 for (const d of ['styles', 'sprites']) mkdirSync(d, { recursive: true });
 
 /** The land comes first: a busy sea steps back. Its sheet goes a little out of focus and deeper in colour, and still repeats without a seam. */
