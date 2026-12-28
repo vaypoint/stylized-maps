@@ -3,6 +3,7 @@ import { bringToLife } from '../effects/living-map.js';
 import { bloom } from '../effects/mandala.js';
 import { codeFor } from './code.js';
 import { bestHour, moonWords, paintMoon } from './moon-card.js';
+import { mandalaInks } from './mandala-inks.js';
 import { savePicture } from './picture.js';
 
 const HOME = new URL('..', import.meta.url).href.replace(/\/$/, '');
@@ -186,7 +187,7 @@ function plant() {
   flower = null;
   if (!chosen().bloom) return;
   const c = map.getCenter();
-  flower = bloom(map, { at: [c.lng, c.lat], km: reach(), colours: look.inks, drawing: 1 + (turn++ % 5) });
+  flower = bloom(map, { at: [c.lng, c.lat], km: reach(), colours: mandalaInks(look), drawing: 1 + (turn++ % 5) });
 }
 
 function wake() {

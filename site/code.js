@@ -1,4 +1,6 @@
 // The few lines somebody copies, for the style, the place and the effects they chose.
+import { mandalaInks } from './mandala-inks.js';
+
 const LIBRARY = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl';
 
 /** Only what differs from a plain map, written the way a person would write it. */
@@ -20,7 +22,7 @@ export function codeFor(kind, { look, at, effects, km }) {
   const center = `[${lng}, ${lat}]`;
   const wishes = wishesOf(effects);
   const life = `${base}/effects/living-map.js`;
-  const flower = `bloom(map, { at: ${center}, km: ${km}, drawing: 1, colours: ${JSON.stringify(look.inks).replaceAll('"', "'").replaceAll(',', ', ')} })`;
+  const flower = `bloom(map, { at: ${center}, km: ${km}, drawing: 1, colours: ${JSON.stringify(mandalaInks(look)).replaceAll('"', "'").replaceAll(',', ', ')} })`;
 
   if (kind === 'address') return look.style;
 
